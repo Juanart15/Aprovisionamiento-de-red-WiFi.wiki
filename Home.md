@@ -58,7 +58,7 @@ Endpoints REST
 
 El sistema implementa una serie de endpoints REST que permiten interactuar con el ESP32 para gestionar la configuración de la red WiFi y el estado del dispositivo.
 
-📋 Endpoints disponibles
+ Endpoints disponibles
 
 GET /status
 
@@ -158,4 +158,3 @@ POST /config → Envía nuevas credenciales de red.
 
 POST /reset → Restablece las credenciales y reinicia el AP.
 
-Solo necesitas importar la colección y reemplazar la variable {{ip_esp32}} con la dirección IP de tu dispositivo.
