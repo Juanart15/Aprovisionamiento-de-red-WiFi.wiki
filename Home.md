@@ -14,7 +14,7 @@ El sistema ha sido diseñado bajo buenas prácticas de ingeniería de software y
 - Documentación técnica: código comentado, esquemáticos, UML.
 - Documentación de endpoints REST + colección Postman.
 - Wiki/README en GitHub con todos los entregables.
-- Profesor **fabianpaeri** agregado como colaborador.
+
 Funcionalidades Principales
 
 - Configuración dinámica de WiFi: El dispositivo no requiere ser reprogramado para conectarse a una nueva red.
@@ -50,23 +50,20 @@ Funcionalidades Principales
 - Servidor web embebido en ESP32.
 - Portal cautivo para configuración.
 - Endpoints REST para consulta y reset.
+Arquitectura del Sistema
 
-# Diagramas Técnicos
+El sistema se basa en:
+ESP32 como controlador IoT.
+Modo AP para configuración inicial.
+Memoria EEPROM/SPIFFS para almacenamiento de credenciales.
+Endpoints REST expuestos para gestión y reconfiguración.
+Colección Postman para validación de servicios.
 
-## UML de Secuencia
+ Documentación Técnica
 Endpoints REST
+1. GET /status
 
-El sistema implementa una serie de endpoints REST que permiten interactuar con el ESP32 para gestionar la configuración de la red WiFi y el estado del dispositivo.
-
- Endpoints disponibles
-
-GET /status
-
-Descripción: Devuelve el estado actual de la red WiFi a la que está conectado el ESP32.
-
-Parámetros: Ninguno.
-
-Respuesta (JSON):
+Devuelve el estado de la red WiFi.
 
 {
   "ssid": "MiRedWiFi",
@@ -74,42 +71,15 @@ Respuesta (JSON):
 }
 
 
-POST /config
+ Ejemplo con cURL:
 
-Descripción: Permite configurar un nuevo SSID y contraseña para conectarse a una red WiFi.
+curl -X GET http://<ip_esp32>/status
 
-Parámetros (body JSON):
+2. POST /config
 
-{
-  "ssid": "NombreDeRed",
-  "password": "ContraseñaDeRed"
-}
+Configura un nuevo SSID y contraseña.
 
-
-Respuesta (JSON):
-
-{
-  "message": "Credenciales recibidas correctamente",
-  "status": "reconnecting"
-}
-
-
-POST /reset
-
-Descripción: Elimina las credenciales almacenadas y reinicia el ESP32 en modo AP para permitir una nueva configuración.
-
-Parámetros: Ninguno.
-
-Respuesta (JSON):
-
-{
-  "message": "Credenciales eliminadas. El dispositivo ha vuelto al modo AP."
-}
-POST /config
-
-Descripción: Configura el SSID y la contraseña de la red WiFi.
-
-Parámetros (body JSON):
+Body (JSON):
 
 {
   "ssid": "NombreDeRed",
@@ -117,7 +87,7 @@ Parámetros (body JSON):
 }
 
 
-Respuesta (JSON):
+Respuesta:
 
 {
   "message": "Credenciales recibidas correctamente",
@@ -125,7 +95,7 @@ Respuesta (JSON):
 }
 
 
-Ejemplo con cURL
+Ejemplo con cURL:
 
 curl -X POST http://<ip_esp32>/config \
      -H "Content-Type: application/json" \
@@ -133,28 +103,31 @@ curl -X POST http://<ip_esp32>/config \
 
 3. POST /reset
 
-Descripción: Elimina las credenciales almacenadas y reinicia el dispositivo en modo AP.
+Elimina credenciales y reinicia en modo AP.
 
-Parámetros: Ninguno.
-
-Respuesta (JSON):
+Respuesta:
 
 {
   "message": "Credenciales eliminadas. El dispositivo ha vuelto al modo AP."
 }
 
 
- Ejemplo con cURL
+ Ejemplo con cURL:
 
 curl -X POST http://<ip_esp32>/reset
 
-Uso con Postman
+ Uso con Postman
 
-El repositorio incluye una colección Postman con los siguientes elementos:
+El repositorio incluye una colección Postman con los endpoints:
 
-GET /status → Verifica el estado de la red.
+GET /status
 
-POST /config → Envía nuevas credenciales de red.
+POST /config
 
-POST /reset → Restablece las credenciales y reinicia el AP.
+POST /reset
+
+## Diagramas UML
+<img width="3840" height="2190" alt="mermaid-ai-diagram-2025-10-06-051144" src="https://github.com/user-attachments/assets/457a1ab1-b19b-4f95-8713-9c6a6db92f52" />
+
+
 
