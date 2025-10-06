@@ -15,7 +15,7 @@ El sistema ha sido diseñado bajo buenas prácticas de ingeniería de software y
 - Documentación de endpoints REST + colección Postman.
 - Wiki/README en GitHub con todos los entregables.
 
-Funcionalidades Principales
+# Funcionalidades Principales
 
 - Configuración dinámica de WiFi: El dispositivo no requiere ser reprogramado para conectarse a una nueva red.
 
@@ -38,6 +38,19 @@ Funcionalidades Principales
  - Repositorio GitHub estructurado: Todo el código, documentación y pruebas están organizados en un repositorio con README, Wiki y colección de pruebas.
 
 # Arquitectura del Sistema
+
+El sistema se estructura en tres módulos principales:
+Módulo de Conexión WiFi
+Administra la conexión con la red.
+Guarda y recupera las credenciales desde memoria.
+Supervisa el estado de la conexión.
+Módulo Web Server
+Levanta un servidor HTTP cuando el dispositivo entra en modo AP.
+Muestra una interfaz HTML para que el usuario ingrese las credenciales.
+Expone los endpoints REST para control remoto.
+Módulo de Almacenamiento
+Utiliza EEPROM o SPIFFS para guardar SSID y contraseña.
+Permite lectura/escritura segura y validación de datos.
 
 ## Hardware
 - Microcontrolador ESP32.
