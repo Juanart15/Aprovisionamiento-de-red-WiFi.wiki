@@ -6,51 +6,46 @@ El sistema ha sido diseñado bajo buenas prácticas de ingeniería de software y
 
 # Requisitos del Proyecto
 
-- Iniciar en **modo AP** si no hay credenciales guardadas.
-- Ofrecer interfaz web para ingresar SSID y contraseña.
-- Guardar credenciales en memoria no volátil.
-- Reconexión automática a la red configurada.
-- Mecanismo de **reset** para nueva configuración.
-- Documentación técnica: código comentado, esquemáticos, UML.
-- Documentación de endpoints REST + colección Postman.
-- Wiki/README en GitHub con todos los entregables.
+- Iniciar en **modo AP** si no hay credenciales guardadas.  
+- Ofrecer interfaz web para ingresar SSID y contraseña.  
+- Guardar credenciales en memoria no volátil (EEPROM o SPIFFS).  
+- Reconexión automática a la red configurada.  
+- Mecanismo de **reset** para nueva configuración.  
+- Documentación técnica con diagramas y esquemáticos.  
+- Endpoints REST documentados y colección Postman.  
+- Wiki/README con todos los entregables y evidencias.
 
 # Funcionalidades Principales
 
-- Configuración dinámica de WiFi: El dispositivo no requiere ser reprogramado para conectarse a una nueva red.
-
-- Portal cautivo / Interfaz Web Local: El usuario puede acceder a un portal de configuración donde ingresa el SSID y la contraseña de la red deseada.
-
-- Almacenamiento en memoria no volátil: Las credenciales ingresadas se guardan en EEPROM o SPIFFS, garantizando que no se pierdan incluso tras reinicios o cortes de energía.
-
-- Reconexión automática: El ESP32 se reconecta de forma automática a la red configurada cada vez que se enciende o reinicia.
-
-- Modo AP de arranque: Si no se encuentran credenciales guardadas, el dispositivo inicia en modo punto de acceso (AP) para permitir la configuración inicial.
-
-- Mecanismo de reseteo de configuración: Se proporciona un método para borrar credenciales previas y permitir al usuario conectarse a una nueva red.
-
-- Endpoints REST documentados: Se implementan y documentan endpoints REST para interacción con el dispositivo (URL, headers, queries, payloads y respuestas).
-
-- Colección Postman: Se incluye una colección en Postman para pruebas rápidas de los endpoints disponibles.
-
-- Documentación técnica y diagramas: El proyecto incorpora diagramas UML de secuencia, esquemáticos de conexión y diagramas adicionales para comprender la arquitectura.
-
- - Repositorio GitHub estructurado: Todo el código, documentación y pruebas están organizados en un repositorio con README, Wiki y colección de pruebas.
+- **Configuración dinámica de WiFi**: El dispositivo no requiere ser reprogramado para conectarse a una nueva red.
+- **Portal cautivo / Interfaz Web Local**: El usuario puede acceder a un portal de configuración donde ingresa el SSID y la contraseña de la red deseada.
+- **Almacenamiento en memoria no volátil**: Las credenciales ingresadas se guardan en EEPROM o SPIFFS, garantizando que no se pierdan incluso tras reinicios o cortes de energía.
+- **Reconexión automática:** El ESP32 se reconecta de forma automática a la red configurada cada vez que se enciende o reinicia.
+- **Modo AP de arranque:** Si no se encuentran credenciales guardadas, el dispositivo inicia en modo punto de acceso (AP) para permitir la configuración inicial.
+- **Mecanismo de reseteo de configuración:** Se proporciona un método para borrar credenciales previas y permitir al usuario conectarse a una nueva red.
+- **Endpoints REST documentados:** Se implementan y documentan endpoints REST para interacción con el dispositivo (URL, headers, queries, payloads y respuestas).
+- **Colección Postman:** Se incluye una colección en Postman para pruebas rápidas de los endpoints disponibles.
+- **Documentación técnica y diagramas:** El proyecto incorpora diagramas UML de secuencia, esquemáticos de conexión y diagramas adicionales para comprender la arquitectura.
+ - **Repositorio GitHub estructurado:** Todo el código, documentación y pruebas están organizados en un repositorio con README, Wiki y colección de pruebas.
 
 # Arquitectura del Sistema
 
-El sistema se estructura en tres módulos principales:
-Módulo de Conexión WiFi
-Administra la conexión con la red.
-Guarda y recupera las credenciales desde memoria.
-Supervisa el estado de la conexión.
-Módulo Web Server
-Levanta un servidor HTTP cuando el dispositivo entra en modo AP.
-Muestra una interfaz HTML para que el usuario ingrese las credenciales.
-Expone los endpoints REST para control remoto.
-Módulo de Almacenamiento
-Utiliza EEPROM o SPIFFS para guardar SSID y contraseña.
-Permite lectura/escritura segura y validación de datos.
+El sistema está compuesto por tres módulos principales:
+
+### 1️⃣ Módulo de Conexión WiFi
+- Administra la conexión a la red.  
+- Guarda y recupera credenciales desde memoria.  
+- Supervisa y reporta el estado de conexión.
+
+### 2️⃣ Módulo Web Server
+- Inicia un servidor HTTP en modo AP.  
+- Muestra una interfaz HTML para configuración de red.  
+- Expone endpoints REST para interacción externa.
+
+### 3️⃣ Módulo de Almacenamiento
+- Utiliza **EEPROM** o **SPIFFS** para guardar SSID y contraseña.  
+- Permite lectura, escritura y validación de datos.
+
 
 ## Hardware
 - Microcontrolador ESP32.
@@ -140,14 +135,32 @@ POST /config
 POST /reset
 
 ## Diagramas UML
+
 <img width="3840" height="2190" alt="mermaid-ai-diagram-2025-10-06-051144" src="https://github.com/user-attachments/assets/457a1ab1-b19b-4f95-8713-9c6a6db92f52" />
 
 
 ## Diagrama de Clases
+
 <img width="3840" height="3049" alt="mermaid-ai-diagram-2025-10-06-231003" src="https://github.com/user-attachments/assets/d1916530-9b31-4c2b-bbce-e48973adcf53" />
+
 ## Diagrama de secuencia
+
 <img width="2814" height="3840" alt="mermaid-ai-diagram-2025-10-06-231445" src="https://github.com/user-attachments/assets/af048d4a-61db-4c14-8162-96a6bd92b2f2" />
 
+## 🧩 Flujo de Conexión (Paso a Paso)
+
+```mermaid
+flowchart TD
+A[Encendido del ESP32] --> B{¿Existen credenciales guardadas?}
+B -- No --> C[Iniciar en modo AP]
+C --> D[Mostrar portal cautivo de configuración]
+D --> E[Usuario ingresa SSID y contraseña]
+E --> F[Guardar datos en EEPROM/SPIFFS]
+F --> G[Reiniciar y conectar a la red]
+B -- Sí --> G[Intentar conexión a red configurada]
+G --> H{¿Conexión exitosa?}
+H -- Sí --> I[Modo Cliente WiFi activo]
+H -- No --> C
 
 
 
