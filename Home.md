@@ -240,8 +240,10 @@ En conjunto, los resultados demuestran que el sistema cumple con los siguientes 
 
 # Conclusiones
 
-El proyecto logra implementar una solución IoT funcional, escalable y adaptable.  
-Permite al usuario configurar la red WiFi del ESP32 sin necesidad de reprogramar el dispositivo, lo que mejora la usabilidad y facilita la integración en entornos domésticos o industriales.
+El desarrollo del sistema IoT basado en ESP32 permitió implementar con éxito una solución dinámica, segura y flexible para la configuración de redes WiFi sin necesidad de reprogramar el dispositivo. A lo largo del proyecto se validó que la arquitectura propuesta cumple los requisitos funcionales y técnicos definidos, ofreciendo una experiencia sencilla y confiable para el usuario final.
 
-El uso de **EEPROM/SPIFFS**, **modo AP**, y **endpoints REST** demostró ser una combinación eficiente para lograr autonomía y flexibilidad.  
-La documentación, los diagramas UML y los ejemplos prácticos garantizan que el proyecto pueda ser fácilmente replicado, mantenido y ampliado.
+La integración de los módulos de conexión WiFi, servidor web y almacenamiento no volátil (NVS) demostró una correcta interacción entre hardware y software, garantizando la persistencia de las credenciales y la reconexión automática al reiniciar el dispositivo. Asimismo, la interfaz web implementada en modo Access Point (AP) facilitó la configuración inicial de manera intuitiva, cumpliendo con el objetivo de eliminar la necesidad de modificar el código o volver a cargar el firmware para cambiar de red.
+
+El uso de endpoints REST y la colección Postman añadieron una capa de interoperabilidad importante, permitiendo la comunicación con servicios externos y el control del dispositivo mediante peticiones HTTP. Esto posiciona el proyecto como una base sólida para futuras ampliaciones en el ámbito del Internet de las Cosas (IoT), como el monitoreo remoto, la automatización del hogar o la integración con plataformas en la nube.
+
+En conclusión, el proyecto alcanzó plenamente sus objetivos al ofrecer una solución modular, escalable y documentada. Los resultados experimentales evidencian que el sistema es capaz de autoconfigurarse, almacenar datos de forma persistente y reconectarse automáticamente, validando su funcionamiento bajo las condiciones esperadas. Este trabajo sienta las bases para el desarrollo de sistemas IoT más complejos y autónomos, enfocados en la usabilidad, conectividad y confiabilidad.
