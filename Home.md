@@ -210,6 +210,34 @@ El **diagrama de componentes** representa la relación entre las partes físicas
 Muestra cómo el **usuario** interactúa con la **interfaz web del ESP32**, que a su vez se comunica con el **módulo de almacenamiento** para guardar las credenciales y con el **módulo WiFi** para establecer la conexión a la red.  
 También ilustra cómo el dispositivo expone **endpoints REST** que pueden ser utilizados desde herramientas externas como **Postman**.
 
+# Análisis de Resultados
+
+<img width="902" height="732" alt="image" src="https://github.com/user-attachments/assets/6d820f69-af92-4b21-be96-31a840ce2d3b" />
+
+Durante las pruebas realizadas, el sistema desarrollado demostró cumplir con los objetivos planteados de conexión dinámica a una red WiFi mediante el uso del microcontrolador ESP32.
+
+En la fase inicial, al no contar con credenciales almacenadas, el dispositivo inició correctamente en modo Access Point (AP) bajo el SSID ESP32_ConfigAP, mostrando la interfaz web de configuración. A través de esta interfaz, el usuario ingresó el SSID “REALES” y su respectiva contraseña, los cuales fueron almacenados de forma segura en la memoria no volátil (NVS) del ESP32.
+
+Una vez guardadas las credenciales, el dispositivo intentó la conexión automática a la red especificada. El resultado se evidenció en el monitor serial con el siguiente mensaje:
+
+<img width="412" height="119" alt="image" src="https://github.com/user-attachments/assets/da08def1-d3eb-4cca-8983-3174cad07cc6" />
+
+Este mensaje confirma que el proceso de conexión fue exitoso y que el ESP32 obtuvo correctamente una dirección IP asignada por el router de la red doméstica.
+
+Adicionalmente, se verificó que el portal cautivo funcionó adecuadamente, redirigiendo al usuario hacia la página de configuración cuando el dispositivo estaba en modo AP. También se comprobó que, tras reiniciar el módulo, este reconecta automáticamente a la red previamente configurada sin necesidad de volver a ingresar los datos.
+
+En conjunto, los resultados demuestran que el sistema cumple con los siguientes aspectos técnicos:
+
+✅ Inicialización en modo AP cuando no existen credenciales guardadas.
+
+✅ Configuración dinámica mediante interfaz web accesible desde cualquier navegador.
+
+✅ Almacenamiento persistente de credenciales en la memoria NVS.
+
+✅ Reconexión automática tras reinicio o pérdida temporal de conexión.
+
+✅ Asignación de dirección IP y funcionamiento correcto en modo estación (STA).
+
 # Conclusiones
 
 El proyecto logra implementar una solución IoT funcional, escalable y adaptable.  
