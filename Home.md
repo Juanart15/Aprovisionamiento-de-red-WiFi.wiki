@@ -32,17 +32,17 @@ El sistema ha sido diseñado bajo buenas prácticas de ingeniería de software y
 
 El sistema está compuesto por tres módulos principales:
 
-### 1️⃣ Módulo de Conexión WiFi
+### 1 Módulo de Conexión WiFi
 - Administra la conexión a la red.  
 - Guarda y recupera credenciales desde memoria.  
 - Supervisa y reporta el estado de conexión.
 
-### 2️⃣ Módulo Web Server
+### 2 Módulo Web Server
 - Inicia un servidor HTTP en modo AP.  
 - Muestra una interfaz HTML para configuración de red.  
 - Expone endpoints REST para interacción externa.
 
-### 3️⃣ Módulo de Almacenamiento
+### 3 Módulo de Almacenamiento
 - Utiliza **EEPROM** o **SPIFFS** para guardar SSID y contraseña.  
 - Permite lectura, escritura y validación de datos.
 
@@ -134,7 +134,7 @@ POST /config
 
 POST /reset
 
-## 🧩 Diagramas UML
+##  Diagramas UML
 
 <img width="3840" height="2190" alt="mermaid-ai-diagram-2025-10-06-051144" src="https://github.com/user-attachments/assets/457a1ab1-b19b-4f95-8713-9c6a6db92f52" />
 
@@ -142,7 +142,7 @@ El **diagrama UML** muestra la estructura general del sistema y cómo se relacio
 Permite entender de forma visual los módulos principales, sus funciones y las conexiones entre ellos.  
 Ayuda a comprender la organización del proyecto y la interacción entre componentes.
 
-## 🧩 Diagrama de Clases
+##  Diagrama de Clases
 
 <img width="3840" height="3049" alt="mermaid-ai-diagram-2025-10-06-231003" src="https://github.com/user-attachments/assets/d1916530-9b31-4c2b-bbce-e48973adcf53" />
 
@@ -154,7 +154,7 @@ Muestra las principales clases o módulos del sistema (por ejemplo: `WiFiManager
 - Cómo interactúan los diferentes módulos del ESP32.  
 - La organización general del software.
 
-## 🧩 Diagrama de secuencia
+##  Diagrama de secuencia
 
 <img width="2814" height="3840" alt="mermaid-ai-diagram-2025-10-06-231445" src="https://github.com/user-attachments/assets/af048d4a-61db-4c14-8162-96a6bd92b2f2" />
 
@@ -166,7 +166,7 @@ Explica paso a paso cómo se comunican el **usuario**, el **servidor web del ESP
 - Qué mensajes o peticiones HTTP se envían.  
 - Cómo fluye la información dentro del sistema.
 
-## 🧩 Flujo de Conexión (Paso a Paso)
+##  Flujo de Conexión (Paso a Paso)
 
 ```mermaid
 flowchart TD
@@ -189,15 +189,15 @@ Muestra desde el encendido del dispositivo, la verificación de credenciales gua
 - Los pasos secuenciales en la conexión.  
 - El comportamiento del ESP32 durante el inicio y reconexión.
 
-## 🧩 Diagrama de Componentes
+## Diagrama de Componentes
 
 ```mermaid
 graph TD
-A[👤 Usuario] -->|Accede vía WiFi| B[🌐 Interfaz Web ESP32]
-B -->|Envía SSID y Password| C[💾 Módulo de Almacenamiento]
-C -->|Guarda credenciales| D[📶 Módulo WiFi]
-D -->|Conecta a Internet| E[(🌍 Red WiFi)]
-B -->|Expone endpoints REST| F[🔗 Cliente REST o Postman]
+A[ Usuario] -->|Accede vía WiFi| B[ Interfaz Web ESP32]
+B -->|Envía SSID y Password| C[ Módulo de Almacenamiento]
+C -->|Guarda credenciales| D[ Módulo WiFi]
+D -->|Conecta a Internet| E[( Red WiFi)]
+B -->|Expone endpoints REST| F[ Cliente REST o Postman]
 
 style A fill:#f2f2f2,stroke:#333,stroke-width:1px
 style B fill:#b3e6ff,stroke:#333,stroke-width:1px
@@ -228,15 +228,15 @@ Adicionalmente, se verificó que el portal cautivo funcionó adecuadamente, redi
 
 En conjunto, los resultados demuestran que el sistema cumple con los siguientes aspectos técnicos:
 
-✅ Inicialización en modo AP cuando no existen credenciales guardadas.
+- Inicialización en modo AP cuando no existen credenciales guardadas.
 
-✅ Configuración dinámica mediante interfaz web accesible desde cualquier navegador.
+- Configuración dinámica mediante interfaz web accesible desde cualquier navegador.
 
-✅ Almacenamiento persistente de credenciales en la memoria NVS.
+- Almacenamiento persistente de credenciales en la memoria NVS.
 
-✅ Reconexión automática tras reinicio o pérdida temporal de conexión.
+- Reconexión automática tras reinicio o pérdida temporal de conexión.
 
-✅ Asignación de dirección IP y funcionamiento correcto en modo estación (STA).
+- Asignación de dirección IP y funcionamiento correcto en modo estación (STA).
 
 # Conclusiones
 
