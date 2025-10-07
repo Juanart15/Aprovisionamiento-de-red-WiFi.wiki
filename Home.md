@@ -134,18 +134,37 @@ POST /config
 
 POST /reset
 
-## Diagramas UML
+## 🧩 Diagramas UML
 
 <img width="3840" height="2190" alt="mermaid-ai-diagram-2025-10-06-051144" src="https://github.com/user-attachments/assets/457a1ab1-b19b-4f95-8713-9c6a6db92f52" />
 
+El **diagrama UML** muestra la estructura general del sistema y cómo se relacionan sus partes.  
+Permite entender de forma visual los módulos principales, sus funciones y las conexiones entre ellos.  
+Ayuda a comprender la organización del proyecto y la interacción entre componentes.
 
-## Diagrama de Clases
+## 🧩 Diagrama de Clases
 
 <img width="3840" height="3049" alt="mermaid-ai-diagram-2025-10-06-231003" src="https://github.com/user-attachments/assets/d1916530-9b31-4c2b-bbce-e48973adcf53" />
 
-## Diagrama de secuencia
+El **diagrama de clases** representa la estructura lógica del código del proyecto.  
+Muestra las principales clases o módulos del sistema (por ejemplo: `WiFiManager`, `WebServerHandler`, `StorageManager`) y las relaciones entre ellas (herencia, composición o dependencia).
+
+**Permite comprender:**
+- Qué hace cada parte del programa.  
+- Cómo interactúan los diferentes módulos del ESP32.  
+- La organización general del software.
+
+## 🧩 Diagrama de secuencia
 
 <img width="2814" height="3840" alt="mermaid-ai-diagram-2025-10-06-231445" src="https://github.com/user-attachments/assets/af048d4a-61db-4c14-8162-96a6bd92b2f2" />
+
+El **diagrama de secuencia** describe el flujo de interacción temporal entre los componentes del sistema.  
+Explica paso a paso cómo se comunican el **usuario**, el **servidor web del ESP32**, el **módulo WiFi**, y la **memoria de almacenamiento** cuando ocurre un proceso, como la **configuración inicial o reconexión de red**.
+
+**Ayuda a visualizar:**
+- El orden en el que se ejecutan los eventos.  
+- Qué mensajes o peticiones HTTP se envían.  
+- Cómo fluye la información dentro del sistema.
 
 ## 🧩 Flujo de Conexión (Paso a Paso)
 
@@ -161,10 +180,32 @@ B -- Sí --> G[Intentar conexión a red configurada]
 G --> H{¿Conexión exitosa?}
 H -- Sí --> I[Modo Cliente WiFi activo]
 H -- No --> C
+```
+El **diagrama de flujo** explica el proceso lógico que sigue el ESP32 al iniciar.  
+Muestra desde el encendido del dispositivo, la verificación de credenciales guardadas, el arranque en modo AP, el ingreso de nuevas credenciales, hasta la conexión final a la red WiFi configurada.
 
+**Ilustra:**
+- Las decisiones condicionales del sistema.  
+- Los pasos secuenciales en la conexión.  
+- El comportamiento del ESP32 durante el inicio y reconexión.
 
+## 🧩 Diagrama de Componentes
 
+```mermaid
+graph TD
+A[👤 Usuario] -->|Accede vía WiFi| B[🌐 Interfaz Web ESP32]
+B -->|Envía SSID y Password| C[💾 Módulo de Almacenamiento]
+C -->|Guarda credenciales| D[📶 Módulo WiFi]
+D -->|Conecta a Internet| E[(🌍 Red WiFi)]
+B -->|Expone endpoints REST| F[🔗 Cliente REST o Postman]
 
-
-
-
+style A fill:#f2f2f2,stroke:#333,stroke-width:1px
+style B fill:#b3e6ff,stroke:#333,stroke-width:1px
+style C fill:#ffe6b3,stroke:#333,stroke-width:1px
+style D fill:#b3ffcc,stroke:#333,stroke-width:1px
+style E fill:#d9d9d9,stroke:#333,stroke-width:1px
+style F fill:#d9b3ff,stroke:#333,stroke-width:1px
+```
+El **diagrama de componentes** representa la relación entre las partes físicas y lógicas del sistema IoT.  
+Muestra cómo el **usuario** interactúa con la **interfaz web del ESP32**, que a su vez se comunica con el **módulo de almacenamiento** para guardar las credenciales y con el **módulo WiFi** para establecer la conexión a la red.  
+También ilustra cómo el dispositivo expone **endpoints REST** que pueden ser utilizados desde herramientas externas como **Postman**.
