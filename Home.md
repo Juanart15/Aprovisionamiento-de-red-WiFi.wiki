@@ -209,3 +209,11 @@ style F fill:#d9b3ff,stroke:#333,stroke-width:1px
 El **diagrama de componentes** representa la relación entre las partes físicas y lógicas del sistema IoT.  
 Muestra cómo el **usuario** interactúa con la **interfaz web del ESP32**, que a su vez se comunica con el **módulo de almacenamiento** para guardar las credenciales y con el **módulo WiFi** para establecer la conexión a la red.  
 También ilustra cómo el dispositivo expone **endpoints REST** que pueden ser utilizados desde herramientas externas como **Postman**.
+
+# Conclusiones
+
+El proyecto logra implementar una solución IoT funcional, escalable y adaptable.  
+Permite al usuario configurar la red WiFi del ESP32 sin necesidad de reprogramar el dispositivo, lo que mejora la usabilidad y facilita la integración en entornos domésticos o industriales.
+
+El uso de **EEPROM/SPIFFS**, **modo AP**, y **endpoints REST** demostró ser una combinación eficiente para lograr autonomía y flexibilidad.  
+La documentación, los diagramas UML y los ejemplos prácticos garantizan que el proyecto pueda ser fácilmente replicado, mantenido y ampliado.
