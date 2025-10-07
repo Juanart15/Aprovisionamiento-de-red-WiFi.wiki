@@ -143,4 +143,15 @@ POST /reset
 <img width="3840" height="2190" alt="mermaid-ai-diagram-2025-10-06-051144" src="https://github.com/user-attachments/assets/457a1ab1-b19b-4f95-8713-9c6a6db92f52" />
 
 
+## Diagrama de Clases
+<img width="3840" height="3049" alt="mermaid-ai-diagram-2025-10-06-231003" src="https://github.com/user-attachments/assets/d1916530-9b31-4c2b-bbce-e48973adcf53" />
+## Diagrama de secuencia
+<img width="2814" height="3840" alt="mermaid-ai-diagram-2025-10-06-231445" src="https://github.com/user-attachments/assets/af048d4a-61db-4c14-8162-96a6bd92b2f2" />
+
+
+
+
+
+
+
 
